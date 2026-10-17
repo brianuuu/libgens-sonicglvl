@@ -23,5 +23,6 @@
   <Target type="vector" description="" />
   <WayPointA type="vector" description="" />
   <WayPointB type="vector" description="" />
+  <IsCommander type="bool" default="false" description="" />
   <Extra type="model" name="enm_lander_HD.model" />
 </Template>

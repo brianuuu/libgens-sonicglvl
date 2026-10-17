@@ -27,5 +27,7 @@
   <TurnTime type="float" default="0.5" description="" />
   <WayPointA type="vector" description="" />
   <WayPointB type="vector" description="" />
+  <IsSweeper type="bool" default="false" description="" />
+  <IsArmor type="bool" default="false" description="" />
   <Extra type="model" name="enm_ganigani_HD.model" />
 </Template>
