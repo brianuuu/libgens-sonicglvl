@@ -1,10 +1,13 @@
 <?xml version="1.0" ?>
 <Template>
   <GroundOffset type="float" default="0" description="" />
-  <Height type="float" default="10" description="" />
+  <Height type="integer" default="10" description="Must be whole number, will CRASH if above 10" />
   <IsCastShadow type="bool" default="false" description="" />
   <IsMessageOn type="bool" default="false" description="" />
   <Length type="float" default="20" description="" />
-  <ModelType type="float" default="0" description="" />
+  <ModelType type="integer" default="0" description="" preset0="0 (Pole)" preset1="1 (Large)" preset2="2 (Small)"/>
   <Range type="float" default="100" description="" />
+  <Extra type="preview_box_x" name="Length" />
+  <Extra type="preview_box_y" name="Height" positive="true"/>
+  <Extra type="preview_box_z" name="0.5" />
 </Template>
