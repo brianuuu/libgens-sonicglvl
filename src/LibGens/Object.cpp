@@ -445,33 +445,11 @@ namespace LibGens {
 				if (text_ptr) {
 					string text=ToString(text_ptr);
 
-					bool is_number=true;
-					for (size_t i=0; i<text.size(); i++) {
-						if (!isdigit(text[i]) && (text[i] != '-') && (text[i] != '.') && (text[i] != 'e')) {
-							is_number = false;
-							break;
-						}
-					}
-
 					if ((text==LIBGENS_OBJECT_ELEMENT_BOOL_TRUE) || (text==LIBGENS_OBJECT_ELEMENT_BOOL_FALSE)) {
 						ObjectElementBool *element=new ObjectElementBool();
 						element->setName(element_name);
 						element->value = (text == LIBGENS_OBJECT_ELEMENT_BOOL_TRUE);
 						elements.push_back(element);
-					}
-					else if (text.size() && is_number) {
-						if (element_name.find("Integer") != string::npos) {
-							ObjectElementInteger *element=new ObjectElementInteger();
-							element->setName(element_name);
-							FromString<unsigned int>(element->value, text, std::dec);
-							elements.push_back(element);
-						}
-						else {
-							ObjectElementFloat *element=new ObjectElementFloat();
-							element->setName(element_name);
-							FromString<float>(element->value, text, std::dec);
-							elements.push_back(element);
-						}
 					}
 					else {
 						if (element_name == "TargetOffset_Up") {
@@ -807,6 +785,20 @@ namespace LibGens {
 					if ((type_current == OBJECT_ELEMENT_FLOAT) && (type_template == OBJECT_ELEMENT_INTEGER)) {
 						ObjectElementInteger *new_element = (ObjectElementInteger *)cloneElement(*it);
 						new_element->value = ((ObjectElementFloat *)(*it_e))->value;
+						delete (*it_e);
+						(*it_e) = new_element;
+					}
+
+					if ((type_current == OBJECT_ELEMENT_STRING) && (type_template == OBJECT_ELEMENT_FLOAT)) {
+						ObjectElementFloat *new_element=(ObjectElementFloat *) cloneElement(*it);
+						FromString<float>(new_element->value, ((ObjectElementString*)(*it_e))->value, std::dec);
+						delete (*it_e);
+						(*it_e) = new_element;
+					}
+
+					if ((type_current == OBJECT_ELEMENT_STRING) && (type_template == OBJECT_ELEMENT_INTEGER)) {
+						ObjectElementInteger *new_element = (ObjectElementInteger *)cloneElement(*it);
+						FromString<unsigned int>(new_element->value, ((ObjectElementString*)(*it_e))->value, std::dec);
 						delete (*it_e);
 						(*it_e) = new_element;
 					}
