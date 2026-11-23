@@ -1659,9 +1659,9 @@ HWND EditorApplication::getEditPropertyDlg() {
 	return hEditPropertyDlg;
 }
 
-float GetDlgItemInteger(HWND hDlg, int idDlgItem) {
+unsigned int GetDlgItemInteger(HWND hDlg, int idDlgItem) {
 	char value_str[1024] = "";
-	unsigned int value = 0.0f;
+	unsigned int value = 0;
 
 	GetDlgItemText(hDlg, idDlgItem, value_str, 1024);
 	FromString<unsigned int>(value, ToString(value_str), std::dec);
@@ -1722,7 +1722,7 @@ INT_PTR CALLBACK EditIntCallback(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
 		case WM_COMMAND:
 			if(HIWORD(wParam) == CBN_SELCHANGE) { 
 				char value_str[1024] = "";
-				unsigned int value = 0.0f;
+				unsigned int value = 0;
 
 				int nIndex=SendDlgItemMessage(hDlg, IDC_EDIT_NUMBER_VALUE, (UINT) CB_GETCURSEL, (WPARAM) 0, (LPARAM) 0);
 				SendDlgItemMessage(hDlg, IDC_EDIT_NUMBER_VALUE, (UINT)CB_GETLBTEXT, (WPARAM)nIndex, (LPARAM)value_str);
@@ -1733,7 +1733,7 @@ INT_PTR CALLBACK EditIntCallback(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
 			}
 
 			if (HIWORD(wParam) == CBN_EDITCHANGE) {
-				unsigned int value = 0.0f;
+				unsigned int value = 0;
 				value = GetDlgItemInteger(hDlg, IDC_EDIT_NUMBER_VALUE);
 				editor_application->updateEditPropertyInteger(value);
 				break;
