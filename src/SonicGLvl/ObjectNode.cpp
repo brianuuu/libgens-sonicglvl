@@ -411,7 +411,7 @@ void ObjectNode::createEntities(Ogre::SceneNode *target_node, Ogre::SceneManager
 		}
 	}
 
-	if ((object->getName() == "GenericObject")) {
+	if (object->getName() == "GenericDoor" || object->getName() == "GenericObject") {
 		LibGens::ObjectElementString* p_name = (LibGens::ObjectElementString*)object->getElement("Name");
 		if (p_name) {
 			model_offsets.resize(1);

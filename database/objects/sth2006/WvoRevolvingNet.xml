@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" ?>
+<Template>
+  <LaunchSpeed type="float" default="30" description="" />
+  <OutOfControl type="float" default="0.5" description="" />
+  <GroundOffset type="float" default="0" description="" />
+  <IsCastShadow type="bool" default="true" description="" />
+  <Range type="float" default="100" description="" />
+  <Extra type="model0" name="wvo_obj_net.model" />
+  <Extra type="model1" name="wvo_obj_net2.model" offset_y="2" />
+</Template>

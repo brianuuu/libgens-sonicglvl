@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" ?>
+<Template>
+  <CullingRange type="float" default="50" description="" />
+  <Name type="string" default="wvo_obj_doorA" description="" />
+  <CueID type="integer" default="0" description="" />
+  <GroundOffset type="float" default="0" description="" />
+  <IsCastShadow type="bool" default="true" description="" />
+  <Range type="float" default="10000" description="" />
+</Template>
