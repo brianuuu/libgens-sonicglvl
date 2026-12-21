@@ -358,6 +358,7 @@ void ObjectNode::createEntities(Ogre::SceneNode *target_node, Ogre::SceneManager
 	}
 
 	if ((object->getName() == OBJECT_NODE_OBJECT_PHYSICS) && object_production) {
+		setPreviewVisible(range);
 		bool found_model=false;
 
 		LibGens::ObjectElement *element=object->getElement(OBJECT_NODE_OBJECT_PHYSICS_ELEMENT_TYPE);
