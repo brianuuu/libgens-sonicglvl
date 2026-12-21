@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" ?>
 <Template>
   <AnimType type="integer" default="0" description="" preset0="0 (None)" preset1="1 (Swim)" preset2="2 (Rodeo)"/>
+  <PathContainer type="string" default="" description="" />
   <PathName type="string" default="" description="" />
   <Speed type="float" default="10" description="" />
   <GroundOffset type="float" default="0" description="" />
