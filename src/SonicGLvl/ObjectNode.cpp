@@ -357,8 +357,27 @@ void ObjectNode::createEntities(Ogre::SceneNode *target_node, Ogre::SceneManager
 		}
 	}
 
-	if ((object->getName() == OBJECT_NODE_OBJECT_PHYSICS) && object_production) {
+	// Create PreviewBox if necessary
+	if (show_preview) {
+		preview_box_entity = scene_manager->createEntity("preview_box.mesh");
+		preview_box_entity->setRenderQueueGroup(Ogre::RENDER_QUEUE_MAX);
+		preview_box_entity->setQueryFlags(EDITOR_NODE_QUERY_PREVIEW_BOX);
+		preview_box_node->attachObject(preview_box_entity);
+
+		preview_sphere_entity = scene_manager->createEntity("preview_sphere.mesh");
+		preview_sphere_entity->setRenderQueueGroup(Ogre::RENDER_QUEUE_MAX);
+		preview_sphere_entity->setQueryFlags(EDITOR_NODE_QUERY_PREVIEW_BOX);
+		preview_sphere_node->attachObject(preview_sphere_entity);
+
+		preview_cylinder_entity = scene_manager->createEntity("preview_cylinder.mesh");
+		preview_cylinder_entity->setRenderQueueGroup(Ogre::RENDER_QUEUE_MAX);
+		preview_cylinder_entity->setQueryFlags(EDITOR_NODE_QUERY_PREVIEW_BOX);
+		preview_cylinder_node->attachObject(preview_cylinder_entity);
+
 		setPreviewVisible(range);
+	}
+
+	if ((object->getName() == OBJECT_NODE_OBJECT_PHYSICS) && object_production) {
 		bool found_model=false;
 
 		LibGens::ObjectElement *element=object->getElement(OBJECT_NODE_OBJECT_PHYSICS_ELEMENT_TYPE);
@@ -429,7 +448,6 @@ void ObjectNode::createEntities(Ogre::SceneNode *target_node, Ogre::SceneManager
 		destroyAllAttachedMovableObjects(target_node);
 	}
 	else {
-		setPreviewVisible(range);
 		return;
 	}
 
@@ -473,26 +491,6 @@ void ObjectNode::createEntities(Ogre::SceneNode *target_node, Ogre::SceneManager
 	}
 
 	createAnimationState(animation_id);
-
-	// Create PreviewBox if necessary
-	if (show_preview) {
-		preview_box_entity = scene_manager->createEntity("preview_box.mesh");
-		preview_box_entity->setRenderQueueGroup(Ogre::RENDER_QUEUE_MAX);
-		preview_box_entity->setQueryFlags(EDITOR_NODE_QUERY_PREVIEW_BOX);
-		preview_box_node->attachObject(preview_box_entity);
-
-		preview_sphere_entity = scene_manager->createEntity("preview_sphere.mesh");
-		preview_sphere_entity->setRenderQueueGroup(Ogre::RENDER_QUEUE_MAX);
-		preview_sphere_entity->setQueryFlags(EDITOR_NODE_QUERY_PREVIEW_BOX);
-		preview_sphere_node->attachObject(preview_sphere_entity);
-
-		preview_cylinder_entity = scene_manager->createEntity("preview_cylinder.mesh");
-		preview_cylinder_entity->setRenderQueueGroup(Ogre::RENDER_QUEUE_MAX);
-		preview_cylinder_entity->setQueryFlags(EDITOR_NODE_QUERY_PREVIEW_BOX);
-		preview_cylinder_node->attachObject(preview_cylinder_entity);
-
-		setPreviewVisible(range);
-	}
 }
 
 void ObjectNode::createAnimationState(string animation_id) {
