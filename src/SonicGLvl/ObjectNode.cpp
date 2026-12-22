@@ -148,6 +148,31 @@ void ObjectNode::createEntities(Ogre::SceneNode *target_node, Ogre::SceneManager
 	if (s_y) scale_y_f = s_y->value; else FromString<float>(scale_y_f, scale_y_str, std::dec);
 	if (s_z) scale_z_f = s_z->value; else FromString<float>(scale_z_f, scale_z_str, std::dec);
 
+	string tempStr;
+	float temp = 0.0f;
+
+	// Modify scale value
+	tempStr = object->queryExtraParameter(OBJECT_NODE_EXTRA_SCALE_X, "multiplier");
+	if (tempStr.size())
+	{
+		FromString<float>(temp, tempStr, std::dec);
+		scale_x_f *= temp;
+	}
+
+	tempStr = object->queryExtraParameter(OBJECT_NODE_EXTRA_SCALE_Y, "multiplier");
+	if (tempStr.size())
+	{
+		FromString<float>(temp, tempStr, std::dec);
+		scale_y_f *= temp;
+	}
+
+	tempStr = object->queryExtraParameter(OBJECT_NODE_EXTRA_SCALE_Z, "multiplier");
+	if (tempStr.size())
+	{
+		FromString<float>(temp, tempStr, std::dec);
+		scale_z_f *= temp;
+	}
+
 	setScale(Ogre::Vector3(scale_x_f, scale_y_f, scale_z_f));
 
 	string preview_box_x = object->queryExtraName(OBJECT_NODE_EXTRA_PREVIEW_BOX_X, "");
@@ -208,9 +233,6 @@ void ObjectNode::createEntities(Ogre::SceneNode *target_node, Ogre::SceneManager
 
 		Ogre::Vector3 new_pos = preview_box_node->getPosition();
 		Ogre::Vector3 new_scale = preview_box_node->getScale();
-		
-		string tempStr;
-		float temp = 0.0f;
 
 		// Check if elements were found. If not, try reading the float value from the string
 		if (p_x) new_scale.x = p_x->value;
