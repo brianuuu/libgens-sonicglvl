@@ -8,4 +8,8 @@
   <TerrainAttribute type="float" default="1" description="" />
   <Width type="float" default="1.5" description="" />
   <ZOffsetEnable type="bool" default="true" description="" />
+  <Extra type="model" name="onewayfloor.mesh" />
+  <Extra type="scale_x" name="Width" multiplier="2.0" />
+  <Extra type="scale_y" name="Height" multiplier="2.0" />
+  <Extra type="scale_z" name="Depth" multiplier="2.0" />
 </Template>
