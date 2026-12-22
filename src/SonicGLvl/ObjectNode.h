@@ -199,6 +199,7 @@ class ObjectNode : public EditorNode {
 
 		void setSelect(bool v);
 		void setPreviewVisible(bool hasRange = false);
+		void createPreviewObjects(Ogre::SceneManager* scene_manager, bool hasRange);
 
 		void setForceHide(bool v) {
 			force_hide = v;
