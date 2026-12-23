@@ -6,11 +6,11 @@
   <EyeOffsetZ type="float" default="-8" description="" />
   <EyeRatio type="float" default="0.6" description="" />
   <GroundOffset type="float" default="0" description="" />
-  <IsCameraView type="bool" default="true" description="" />
-  <IsCastShadow type="bool" default="true" description="" />
-  <IsCollision type="bool" default="true" description="" />
+  <IsCameraView type="bool" default="false" description="" />
+  <IsCastShadow type="bool" default="false" description="" />
+  <IsCollision type="bool" default="false" description="" />
   <PathID type="float" default="3" description="" />
-  <Range type="float" default="100000" description="" />
+  <Range type="float" default="10000" description="" />
   <TrgOffsetY type="float" default="1" description="" />
   <TrgOffsetZ type="float" default="15" description="" />
   <TrgRatio type="float" default="0.5" description="" />

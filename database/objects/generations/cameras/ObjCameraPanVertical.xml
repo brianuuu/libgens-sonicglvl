@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <Template>
   <CameraPositionMode type="float" default="1" description="" />
-  <Distance type="float" default="12" description="" />
+  <Distance type="float" default="8" description="" />
   <Ease_Time_Enter type="float" default="0" description="" />
   <Ease_Time_Leave type="float" default="0" description="" />
   <FaceType type="float" default="0" description="" />

@@ -4,15 +4,15 @@
   <Collision_Length type="float" default="54" description="" />
   <Collision_Width type="float" default="50" description="" />
   <DefaultStatus type="float" default="0" description="" />
-  <Ease_Time_Enter type="float" default="0.5" description="" />
+  <Ease_Time_Enter type="float" default="1" description="" />
   <Ease_Time_Leave type="float" default="1" description="" />
   <GroundOffset type="float" default="0" description="" />
   <IsCameraView type="bool" default="false" description="" />
-  <IsCastShadow type="bool" default="true" description="" />
+  <IsCastShadow type="bool" default="false" description="" />
   <IsEnableCollision type="bool" default="false" description="" />
   <LineType type="float" default="0" description="" />
   <Priority type="float" default="0" description="" />
-  <Range type="float" default="100" description="" />
+  <Range type="float" default="10000" description="" />
   <Shape_Type type="integer" default="0" description="" preset0="0 (Box)" preset1="1 (Sphere)" preset2="2 (Cylinder)"/>
   <Target type="id" description="" />
   <PositionList type="vector_list" description="" />
