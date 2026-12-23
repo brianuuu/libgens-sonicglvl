@@ -452,11 +452,6 @@ namespace LibGens {
 						elements.push_back(element);
 					}
 					else {
-						if (element_name == "TargetOffset_Up") {
-							printf("%s\n", text.c_str());
-							getchar();
-						}
-
 						ObjectElementString *element=new ObjectElementString();
 						element->setName(element_name);
 						element->value=text;
